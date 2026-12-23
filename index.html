@@ -1,1 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eagle Trading Bot</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+h1 {
+  color: #00d5a0;
+  text-align: center;
+}
+.card {
+  background: #1d2a3d;
+  padding: 18px;
+  margin: 14px 0;
+  border-radius: 12px;
+}
+.value {
+  font-size: 25px;
+  color: #00d5a0;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: bold;
+}
+#start {
+  background: #00c58a;
+  color: white;
+}
+#stop {
+  background: #e34c58;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🦅 EAGLE TRADING BOT</h1>
+<p style="text-align:center">
+MT5 Demo Trading Dashboard
+</p>
+
+<div class="card">
+<h3>Starting Balance</h3>
+<div class="value">$1000.00</div>
+</div>
+
+<div class="card">
+<h3>Current Balance</h3>
+<div class="value" id="balance">$1000.00</div>
+</div>
+
+<div class="card">
+<h3>Demo Profit / Loss</h3>
+<div class="value" id="profit">$0.00</div>
+</div>
+
+<div class="card">
+<h3>Bot Status</h3>
+<div id="status">STOPPED</div>
+
+<button id="start" onclick="startBot()">
+START DEMO
+</button>
+
+<button id="stop" onclick="stopBot()">
+STOP BOT
+</button>
+</div>
+
+<script>
+let balance = 1000;
+let profit = 0;
+let running = false;
+let timer;
+
+function update() {
+ document.getElementById("balance").textContent =
+ "$" + balance.toFixed(2);
+
+ document.getElementById("profit").textContent =
+ "$" + profit.toFixed(2);
+}
+
+function startBot() {
+ if (running) return;
+
+ running = true;
+ document.getElementById("status").textContent =
+ "DEMO RUNNING";
+
+ timer = setInterval(function() {
+   profit += Math.random() * 4 - 2;
+   balance = 1000 + profit;
+   update();
+ }, 2000);
+}
+
+function stopBot() {
+ running = false;
+ clearInterval(timer);
+
+ document.getElementById("status").textContent =
+ "STOPPED";
+}
+
+update();
+</script>
+
+</body>
+</html>
 index.html
